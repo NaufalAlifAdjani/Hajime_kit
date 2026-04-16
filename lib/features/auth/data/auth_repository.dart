@@ -31,15 +31,17 @@ class AuthRepository {
   Future<void> signInWithGoogle() async {
     // TODO: Paste your Web Client ID from Firebase Console here
     final GoogleSignInAccount? googleUser = await GoogleSignIn(
-      clientId: '1055489763940-b8sr2tb2juajtso7436bp4f0aptckfoh.apps.googleusercontent.com',
+      clientId:
+          '1069384497912-0615nle1pqe8k4nni3np1uo9fb34vp25.apps.googleusercontent.com',
     ).signIn();
-    
+
     if (googleUser == null) {
       // User aborted sign-in
       return;
     }
 
-    final GoogleSignInAuthentication googleAuth = await googleUser.authentication;
+    final GoogleSignInAuthentication googleAuth =
+        await googleUser.authentication;
 
     final AuthCredential credential = GoogleAuthProvider.credential(
       accessToken: googleAuth.accessToken,
@@ -50,7 +52,10 @@ class AuthRepository {
   }
 
   Future<void> registerWithEmailPassword(String email, String password) async {
-    await _auth.createUserWithEmailAndPassword(email: email, password: password);
+    await _auth.createUserWithEmailAndPassword(
+      email: email,
+      password: password,
+    );
   }
 
   Future<void> signOut() async {
